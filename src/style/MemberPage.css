@@ -90,18 +90,21 @@
   overflow-wrap: anywhere;
 }
 
+/* 아이콘은 작게, 누르는 영역은 40px (음수 여백으로 줄 높이는 그대로) */
 .member-row-remove {
-  width: 28px;
-  height: 28px;
-  margin-right: -6px;
+  width: 40px;
+  height: 40px;
+  margin: -6px -12px -6px 0;
   display: grid;
   place-items: center;
   color: var(--soft);
   transition: color 0.15s;
 }
 
-.member-row-remove:hover {
-  color: var(--danger);
+@media (hover: hover) {
+  .member-row-remove:hover {
+    color: var(--danger);
+  }
 }
 
 .member-count {

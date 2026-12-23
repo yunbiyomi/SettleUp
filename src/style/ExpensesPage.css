@@ -53,31 +53,40 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   font-size: 12px;
   color: var(--soft);
+  /* "4명 · 1인 32,000"이 좁은 화면에서 끊기지 않게 */
+  white-space: nowrap;
 }
 
 .course-item-tools {
   display: flex;
   justify-content: flex-end;
-  margin-right: -6px;
+  margin-right: -12px;
 }
 
+/* 아이콘은 작게, 누르는 영역은 40px (위아래 음수 여백으로 줄 높이는 그대로) */
 .course-icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
+  margin: -6px 0;
   display: grid;
   place-items: center;
   color: var(--soft);
   transition: color 0.15s;
 }
 
-.course-icon-btn:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .course-icon-btn:hover {
+    color: var(--ink);
+  }
 }
 
-.course-icon-btn.danger:hover {
-  color: var(--danger);
+@media (hover: hover) {
+  .course-icon-btn.danger:hover {
+    color: var(--danger);
+  }
 }
 
 .course-add {
@@ -93,9 +102,11 @@
     border-color 0.15s;
 }
 
-.course-add:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+@media (hover: hover) {
+  .course-add:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
 }
 
 /* ───────── 추가/수정 폼 ───────── */
@@ -209,8 +220,10 @@
   transition: background 0.15s;
 }
 
-.course-emoji-option:hover {
-  background: var(--tint);
+@media (hover: hover) {
+  .course-emoji-option:hover {
+    background: var(--tint);
+  }
 }
 
 .course-emoji-option[aria-pressed="true"] {

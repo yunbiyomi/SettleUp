@@ -17,7 +17,9 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 16px 16px 20px;
+  /* 노치·홈 막대·가로 모드 안전 여백 포함 */
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 
 .receipt-nav {
@@ -60,8 +62,10 @@
   transition: color 0.15s;
 }
 
-.receipt-back:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .receipt-back:hover {
+    color: var(--ink);
+  }
 }
 
 /* 출력구: 종이가 이 아래로 밀려 나온다 */
@@ -83,6 +87,8 @@
   margin-top: -5px;
   padding: 0 12px 18px;
   scrollbar-width: none;
+  /* 종이 끝까지 스크롤해도 페이지 전체가 튕기지 않게 */
+  overscroll-behavior: contain;
 }
 
 .receipt-feed::-webkit-scrollbar {
@@ -90,8 +96,10 @@
 }
 
 .receipt-sheet {
+  /* 종이 안쪽 좌우 여백. 절취선이 이 값만큼 바깥으로 나가서 종이 끝에 닿는다 */
+  --sheet-pad: 20px;
   position: relative;
-  padding: 22px 20px;
+  padding: 22px var(--sheet-pad);
   background: var(--paper);
   box-shadow: var(--shadow-sheet);
 }
@@ -185,15 +193,17 @@
   transition: color 0.15s;
 }
 
-.receipt-sec-action:hover {
-  color: var(--danger);
+@media (hover: hover) {
+  .receipt-sec-action:hover {
+    color: var(--danger);
+  }
 }
 
 /* 절취선: 양옆이 파이고 가운데 점선 */
 .receipt-perf {
   position: relative;
   height: 22px;
-  margin: 18px -20px;
+  margin: 18px calc(var(--sheet-pad) * -1);
 }
 
 .receipt-perf::before {
@@ -227,7 +237,7 @@
   align-items: baseline;
   gap: 4px;
   font-family: var(--font-num);
-  font-size: 42px;
+  font-size: clamp(34px, 10.5vw, 42px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -305,7 +315,8 @@
   border: none;
   background: transparent;
   color: var(--ink);
-  font-size: 15px;
+  /* 16px보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
+  font-size: 16px;
   outline: none;
 }
 
@@ -392,4 +403,33 @@
 .receipt-page input:focus-visible,
 .receipt-page select:focus-visible {
   outline: none;
+}
+
+/* ───────── 휴대폰 (좁은 화면) ───────── */
+@media (max-width: 480px) {
+  .receipt-frame {
+    padding-left: max(10px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+
+  .receipt-nav {
+    margin-bottom: 8px;
+  }
+
+  .receipt-feed {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .receipt-sheet {
+    --sheet-pad: 18px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .receipt-actions {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
 }

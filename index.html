@@ -1,13 +1,20 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>settleup</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+        <!-- viewport-fit=cover: 아이폰 노치/홈 막대 영역까지 쓰고, 안전 여백은 CSS env()로 준다 -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <!-- 휴대폰 상단 상태바 색. 실제 값은 테마에 맞춰 src/utils/theme.ts가 바꾼다 -->
+        <meta name="theme-color" content="#e3e5e0" />
+        <meta
+            name="description"
+            content="모인 사람, 간 곳, 쓴 돈만 적으면 누가 얼마 보낼지 영수증으로 정리해 주는 더치페이 정산"
+        />
+        <title>정산하자</title>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
 </html>

@@ -15,6 +15,11 @@ export function getSavedTheme(): Theme {
 // 화면에 적용하고 저장
 export function applyTheme(theme: Theme) {
     document.documentElement.setAttribute("data-theme", theme);
+    // 휴대폰 상단 상태바 색을 종이 뒤 바탕색(--field)에 맞춘다
+    const field = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
+    if (field) {
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", field);
+    }
     try {
         localStorage.setItem(STORAGE_KEY, theme);
     } catch {
