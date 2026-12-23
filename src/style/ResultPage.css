@@ -1,0 +1,228 @@
+.result-page {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--bg-page);
+}
+
+.result-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--bg-card);
+  /* 헤더 고정 / 가운데 스크롤 */
+  display: flex;
+  flex-direction: column;
+}
+
+.result-header {
+  flex-shrink: 0;
+}
+
+.result-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px 0 8px -8px;
+  color: var(--text-secondary);
+  transition: color 0.15s;
+}
+
+.result-back-btn:hover {
+  color: var(--text-primary);
+}
+
+.result-title {
+  margin-bottom: 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.result-subtitle {
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.result-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.result-section-label {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 1원 단위: 밑줄 텍스트 옵션 */
+.result-rounding {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.result-rounding-option {
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.result-rounding-option.selected {
+  border-bottom-color: var(--point-color);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 영수증: 위아래 점선, 박스 없음 */
+.result-receipt {
+  padding: 18px 0 4px;
+  border-top: 2px dashed var(--border-input);
+}
+
+.result-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.result-row-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.result-row-emoji {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.result-receiver-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--point-color);
+}
+
+.result-row-amount {
+  flex-shrink: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row.receiver .result-row-amount {
+  color: var(--text-placeholder);
+}
+
+.result-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 0 18px;
+  border-top: 1px dashed var(--border-input);
+  border-bottom: 2px dashed var(--border-input);
+  margin-bottom: 22px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.result-total-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 받을 곳 */
+.result-account {
+  padding-bottom: 4px;
+}
+
+.result-receiver-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.result-receiver-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.result-receiver-chip.selected {
+  background: var(--chip-bg-dark);
+  color: #ffffff;
+}
+
+.result-receiver-chip-emoji {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.result-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-input);
+}
+
+.result-field:focus-within {
+  border-color: var(--border-input-focus);
+}
+
+.result-field-label {
+  flex-shrink: 0;
+  width: 56px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.result-field-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+}
+
+.result-field-input::placeholder {
+  color: var(--text-placeholder);
+}

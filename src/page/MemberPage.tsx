@@ -5,7 +5,7 @@ import { MEMBER_STYLES } from "../types";
 import "../style/MemberPage.css";
 
 export default function MemberPage() {
-    const { members, setMembers, setExpenses } = useSettlement();
+    const { members, setMembers, setExpenses, setReceiverId } = useSettlement();
     const navigate = useNavigate();
     const [memberName, setMemberName] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
@@ -40,6 +40,7 @@ export default function MemberPage() {
 
     function removeMember(id: string) {
         setMembers((prev) => prev.filter((member) => member.id !== id));
+        setReceiverId((prev) => (prev === id ? null : prev));
         // 지운 멤버를 항목 참여자에서 빼고, 참여자가 0명이 된 항목은 지운 뒤 차수를 다시 매긴다
         setExpenses((prev) =>
             prev
@@ -55,6 +56,7 @@ export default function MemberPage() {
     function resetMembers() {
         setMembers([]);
         setExpenses([]);
+        setReceiverId(null);
     }
 
     function handleSubmit(e: FormEvent) {

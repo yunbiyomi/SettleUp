@@ -12,6 +12,7 @@ export function SettlementProvider({ children }: { children: React.ReactNode }) 
     const [roundingMode, setRoundingMode] = useState<RoundingMode>(RoundingMode.round);
     const [messageFormat, setMessageFormat] = useState<MessageFormat>(MessageFormat.detail);
     const [account, setAccount] = useState<Account>({ bank: "", accountNumber: "", holder: "" });
+    const [receiverId, setReceiverId] = useState<string | null>(null);
 
     return (
         <SettleContext.Provider
@@ -26,6 +27,8 @@ export function SettlementProvider({ children }: { children: React.ReactNode }) 
                 setMessageFormat,
                 account,
                 setAccount,
+                receiverId,
+                setReceiverId,
             }}
         >
             {children}

@@ -1,3 +1,218 @@
+import type { CSSProperties } from "react";
+import { Navigate, useNavigate } from "react-router";
+import { useSettlement } from "../context/useSettlement";
+import { RoundingMode, type Member } from "../types";
+import { calculateBalances } from "../utils/settle";
+import "../style/ResultPage.css";
+
+const ROUNDING_OPTIONS = [
+    { mode: RoundingMode.exact, label: "정확히" },
+    { mode: RoundingMode.round, label: "반올림" },
+    { mode: RoundingMode.ceil, label: "올림" },
+    { mode: RoundingMode.floor, label: "내림" },
+];
+
+function formatWon(value: number) {
+    return `${value.toLocaleString("ko-KR")}원`;
+}
+
 export default function ResultPage() {
-    return <div>ResultPage</div>;
+    const {
+        members,
+        expenses,
+        roundingMode,
+        setRoundingMode,
+        account,
+        setAccount,
+        receiverId,
+        setReceiverId,
+    } = useSettlement();
+    const navigate = useNavigate();
+
+    // 주소를 직접 입력해서 들어온 경우: 필요한 데이터가 없으면 앞 페이지로
+    if (members.length === 0) {
+        return <Navigate to="/" replace />;
+    }
+    if (expenses.length === 0) {
+        return <Navigate to="/expenses" replace />;
+    }
+
+    const balances = calculateBalances(members, expenses, roundingMode);
+    const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+    // 받는 사람을 고르면 나머지 사람이 보내는 금액의 합, 안 고르면 전체 합
+    const receiveTotal = balances
+        .filter((balance) => balance.memberId !== receiverId)
+        .reduce((sum, balance) => sum + balance.total, 0);
+
+    function selectReceiver(member: Member) {
+        const previous = members.find((m) => m.id === receiverId);
+        const isDeselect = receiverId === member.id;
+
+        setReceiverId(isDeselect ? null : member.id);
+        // 예금주가 비어 있거나 이전 받는 사람 이름이면 자동으로 바꿔준다 (직접 고친 값은 유지)
+        setAccount((prev) => {
+            const isAutoFilled = prev.holder === "" || prev.holder === previous?.name;
+            if (!isAutoFilled) {
+                return prev;
+            }
+            return { ...prev, holder: isDeselect ? "" : member.name };
+        });
+    }
+
+    return (
+        <div className="result-page">
+            <div className="result-card">
+                <header className="result-header">
+                    <button
+                        type="button"
+                        className="result-back-btn"
+                        onClick={() => navigate("/expenses")}
+                        aria-label="정산 코스로 돌아가기"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <h1 className="result-title">정산 결과</h1>
+                    <p className="result-subtitle">
+                        총 {formatWon(total)} · {expenses.length}군데 · {members.length}명
+                    </p>
+                </header>
+
+                <div className="result-scroll">
+                    <p className="result-section-label">1원 단위는 어떻게 할까?</p>
+                    <div className="result-rounding" role="radiogroup" aria-label="1원 단위">
+                        {ROUNDING_OPTIONS.map(({ mode, label }) => (
+                            <button
+                                key={mode}
+                                type="button"
+                                role="radio"
+                                aria-checked={roundingMode === mode}
+                                className={`result-rounding-option${
+                                    roundingMode === mode ? " selected" : ""
+                                }`}
+                                onClick={() => setRoundingMode(mode)}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <section className="result-receipt">
+                        <ul className="result-rows">
+                            {balances.map((balance) => {
+                                const member = members.find((m) => m.id === balance.memberId);
+                                if (!member) {
+                                    return null;
+                                }
+                                const isReceiver = member.id === receiverId;
+                                return (
+                                    <li
+                                        key={member.id}
+                                        className={`result-row${isReceiver ? " receiver" : ""}`}
+                                    >
+                                        <span className="result-row-name">
+                                            <span className="result-row-emoji">{member.emoji}</span>
+                                            {member.name}
+                                            {isReceiver && (
+                                                <span className="result-receiver-tag">
+                                                    받는 사람
+                                                </span>
+                                            )}
+                                        </span>
+                                        <span className="result-row-amount">
+                                            {isReceiver ? "—" : formatWon(balance.total)}
+                                        </span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+
+                        <div className="result-total-row">
+                            <span>{receiverId ? "받을 금액" : "합계"}</span>
+                            <span className="result-total-amount">{formatWon(receiveTotal)}</span>
+                        </div>
+
+                        <div className="result-account">
+                            <p className="result-section-label">어디로 받을까?</p>
+                            <div className="result-receiver-chips">
+                                {members.map((member) => {
+                                    const selected = member.id === receiverId;
+                                    return (
+                                        <button
+                                            key={member.id}
+                                            type="button"
+                                            className={`result-receiver-chip${
+                                                selected ? " selected" : ""
+                                            }`}
+                                            style={
+                                                { "--chip-bg-dark": member.color } as CSSProperties
+                                            }
+                                            aria-pressed={selected}
+                                            onClick={() => selectReceiver(member)}
+                                        >
+                                            <span className="result-receiver-chip-emoji">
+                                                {member.emoji}
+                                            </span>
+                                            {member.name}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <label className="result-field">
+                                <span className="result-field-label">은행</span>
+                                <input
+                                    className="result-field-input"
+                                    type="text"
+                                    placeholder="예: 카카오뱅크"
+                                    value={account.bank}
+                                    onChange={(e) =>
+                                        setAccount((prev) => ({ ...prev, bank: e.target.value }))
+                                    }
+                                />
+                            </label>
+                            <label className="result-field">
+                                <span className="result-field-label">계좌번호</span>
+                                <input
+                                    className="result-field-input"
+                                    type="text"
+                                    inputMode="numeric"
+                                    placeholder="숫자와 - 만"
+                                    value={account.accountNumber}
+                                    onChange={(e) =>
+                                        setAccount((prev) => ({
+                                            ...prev,
+                                            accountNumber: e.target.value.replace(/[^0-9-]/g, ""),
+                                        }))
+                                    }
+                                />
+                            </label>
+                            <label className="result-field">
+                                <span className="result-field-label">예금주</span>
+                                <input
+                                    className="result-field-input"
+                                    type="text"
+                                    placeholder="이름"
+                                    value={account.holder}
+                                    onChange={(e) =>
+                                        setAccount((prev) => ({ ...prev, holder: e.target.value }))
+                                    }
+                                />
+                            </label>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    );
 }
