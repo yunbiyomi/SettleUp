@@ -404,3 +404,8 @@
   font-weight: 600;
   transition: opacity 0.15s;
 }
+
+.expenses-settle-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

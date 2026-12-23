@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router";
 import { useSettlement } from "../context/useSettlement";
 import { PLACE_EMOJIS, type ExpenseInfo } from "../types";
+import { splitAmount } from "../utils/settle";
 import "../style/ExpensesPage.css";
 
 export default function ExpensesPage() {
-    const { members, expenses, setExpenses } = useSettlement();
+    const { members, expenses, setExpenses, roundingMode } = useSettlement();
     const navigate = useNavigate();
 
     const [isAdding, setIsAdding] = useState(false);
@@ -27,9 +28,11 @@ export default function ExpensesPage() {
         addFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, [isAdding]);
 
+    // 항목이 1개 이상이고, 추가 폼에 입력 중이 아닐 때만 결과로 넘어갈 수 있다
+    const canSettle = expenses.length > 0 && !isAdding;
     const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
     const amount = Number(amountInput) || 0;
-    const perPerson = participantIds.length > 0 ? Math.round(amount / participantIds.length) : 0;
+    const perPerson = splitAmount(amount, participantIds.length, roundingMode);
 
     function toggleParticipant(id: string) {
         setParticipantIds((prev) =>
@@ -287,7 +290,12 @@ export default function ExpensesPage() {
                         {isAdding ? renderAddExpense() : renderAddExpenseButton()}
                     </ul>
                 </div>
-                <button type="button" className="expenses-settle-btn">
+                <button
+                    type="button"
+                    className="expenses-settle-btn"
+                    disabled={!canSettle}
+                    onClick={() => navigate("/result")}
+                >
                     정산 결과 보기
                 </button>
             </div>
