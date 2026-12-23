@@ -1,12 +1,12 @@
-import { useState, type CSSProperties } from "react";
-import { useSettlement } from "../context/SettleContext";
-import { PLACE_EMOJIS, type ExpenseInfo } from "../types/expenses";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useNavigate } from "react-router";
+import { useSettlement } from "../context/useSettlement";
+import { PLACE_EMOJIS, type ExpenseInfo } from "../types";
 import "../style/ExpensesPage.css";
 
 export default function ExpensesPage() {
-    const { members } = useSettlement();
-
-    const [expenses, setExpenses] = useState<ExpenseInfo[]>(() => []);
+    const { members, expenses, setExpenses } = useSettlement();
+    const navigate = useNavigate();
 
     const [isAdding, setIsAdding] = useState(false);
     const [placeName, setPlaceName] = useState("");
@@ -14,6 +14,18 @@ export default function ExpensesPage() {
     const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
     const [amountInput, setAmountInput] = useState("");
     const [participantIds, setParticipantIds] = useState<string[]>([]);
+
+    const addFormRef = useRef<HTMLLIElement>(null);
+    const placeInputRef = useRef<HTMLInputElement>(null);
+
+    // 추가 폼이 열리면 폼 위치로 스크롤하고 장소 입력칸에 포커스
+    useEffect(() => {
+        if (!isAdding) {
+            return;
+        }
+        placeInputRef.current?.focus({ preventScroll: true });
+        addFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, [isAdding]);
 
     const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
     const amount = Number(amountInput) || 0;
@@ -110,7 +122,7 @@ export default function ExpensesPage() {
     const renderAddExpense = () => {
         return (
             <>
-                <li className="expenses-add expenses-add-form">
+                <li ref={addFormRef} className="expenses-add expenses-add-form">
                     <span className="expenses-item-dot" aria-hidden />
                     <div className="expenses-add-header">
                         <span className="expenses-add-label">
@@ -150,6 +162,7 @@ export default function ExpensesPage() {
                             )}
                         </div>
                         <input
+                            ref={placeInputRef}
                             className="expenses-name-input"
                             type="text"
                             placeholder="어디였어? 예: 음식점"
@@ -243,14 +256,37 @@ export default function ExpensesPage() {
     return (
         <div className="expenses-page">
             <div className="expenses-card">
-                <h1 className="expenses-title">정산 코스</h1>
-                <p className="expenses-subtitle">
-                    총 {total.toLocaleString()}원 · {expenses.length}군데
-                </p>
-                <ul className="expenses-list">
-                    {expenses.map((expense) => renderExpense(expense))}
-                    {isAdding ? renderAddExpense() : renderAddExpenseButton()}
-                </ul>
+                <header className="expenses-header">
+                    <button
+                        type="button"
+                        className="expenses-back-btn"
+                        onClick={() => navigate("/")}
+                        aria-label="멤버 페이지로 돌아가기"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <h1 className="expenses-title">정산 코스</h1>
+                    <p className="expenses-subtitle">
+                        총 {total.toLocaleString()}원 · {expenses.length}군데
+                    </p>
+                </header>
+                <div className="expenses-scroll">
+                    <ul className="expenses-list">
+                        {expenses.map((expense) => renderExpense(expense))}
+                        {isAdding ? renderAddExpense() : renderAddExpenseButton()}
+                    </ul>
+                </div>
                 <button type="button" className="expenses-settle-btn">
                     정산 결과 보기
                 </button>

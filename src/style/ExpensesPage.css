@@ -1,5 +1,6 @@
 .expenses-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13,6 +14,36 @@
   padding: 28px 24px 24px;
   border-radius: 28px;
   background: var(--bg-card);
+  /* 헤더 고정 / 가운데 스크롤 / 하단 버튼 고정 */
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.expenses-header {
+  flex-shrink: 0;
+}
+
+.expenses-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.expenses-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px 0 8px -8px;
+  color: var(--text-secondary);
+  transition: color 0.15s;
+}
+
+.expenses-back-btn:hover {
+  color: var(--text-primary);
 }
 
 .expenses-title {
@@ -31,7 +62,7 @@
 
 .expenses-list {
   position: relative;
-  margin-bottom: 24px;
+  padding-top: 4px;
 }
 
 .expenses-list::before {
@@ -360,6 +391,7 @@
 }
 
 .expenses-settle-btn {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;

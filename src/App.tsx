@@ -5,7 +5,7 @@ import ExpensesPage from "./page/ExpensesPage";
 import ResultPage from "./page/ResultPage";
 import { SettlementProvider } from "./context/SettleContext";
 import ThemeToggle from "./components/ThemeToggle";
-import { Theme } from "./types/theme";
+import { Theme } from "./types";
 
 const router = createBrowserRouter([
     { path: "/", element: <MemberPage /> },

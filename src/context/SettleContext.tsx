@@ -1,25 +1,34 @@
-import { createContext, useContext, useState, type Dispatch, type SetStateAction } from "react";
-import type { Member } from "../types/member";
+import { useState } from "react";
+import { MessageFormat, RoundingMode, type Account, type ExpenseInfo, type Member } from "../types";
+import { SettleContext } from "./SettleContextBase";
+import { getDevSeed } from "../dev/seed";
 
-interface SettleContextType {
-    members: Member[];
-    setMembers: Dispatch<SetStateAction<Member[]>>;
-}
-
-const SettleContext = createContext<SettleContextType | null>(null);
+// 개발 모드에서만 ?seed=N 샘플 데이터를 읽는다 (배포 빌드에서는 제거됨)
+const devSeed = import.meta.env.DEV ? getDevSeed() : null;
 
 export function SettlementProvider({ children }: { children: React.ReactNode }) {
-    const [members, setMembers] = useState<Member[]>([]);
+    const [members, setMembers] = useState<Member[]>(devSeed?.members ?? []);
+    const [expenses, setExpenses] = useState<ExpenseInfo[]>(devSeed?.expenses ?? []);
+    const [roundingMode, setRoundingMode] = useState<RoundingMode>(RoundingMode.round);
+    const [messageFormat, setMessageFormat] = useState<MessageFormat>(MessageFormat.detail);
+    const [account, setAccount] = useState<Account>({ bank: "", accountNumber: "", holder: "" });
 
     return (
-        <SettleContext.Provider value={{ members, setMembers }}>{children}</SettleContext.Provider>
+        <SettleContext.Provider
+            value={{
+                members,
+                setMembers,
+                expenses,
+                setExpenses,
+                roundingMode,
+                setRoundingMode,
+                messageFormat,
+                setMessageFormat,
+                account,
+                setAccount,
+            }}
+        >
+            {children}
+        </SettleContext.Provider>
     );
-}
-
-export function useSettlement() {
-    const context = useContext(SettleContext);
-    if (!context) {
-        throw new Error("useSettlement must be used within SettlementProvider");
-    }
-    return context;
 }

@@ -1,11 +1,11 @@
 import { useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
-import { useSettlement } from "../context/SettleContext";
-import { MEMBER_STYLES } from "../types/member";
+import { useSettlement } from "../context/useSettlement";
+import { MEMBER_STYLES } from "../types";
 import "../style/MemberPage.css";
 
 export default function MemberPage() {
-    const { members, setMembers } = useSettlement();
+    const { members, setMembers, setExpenses } = useSettlement();
     const navigate = useNavigate();
     const [memberName, setMemberName] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
@@ -40,10 +40,21 @@ export default function MemberPage() {
 
     function removeMember(id: string) {
         setMembers((prev) => prev.filter((member) => member.id !== id));
+        // 지운 멤버를 항목 참여자에서 빼고, 참여자가 0명이 된 항목은 지운 뒤 차수를 다시 매긴다
+        setExpenses((prev) =>
+            prev
+                .map((expense) => ({
+                    ...expense,
+                    participantIds: expense.participantIds.filter((pid) => pid !== id),
+                }))
+                .filter((expense) => expense.participantIds.length > 0)
+                .map((expense, index) => ({ ...expense, order: index + 1 }))
+        );
     }
 
     function resetMembers() {
         setMembers([]);
+        setExpenses([]);
     }
 
     function handleSubmit(e: FormEvent) {
