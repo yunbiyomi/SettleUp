@@ -1,359 +1,165 @@
-.result-page {
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  background: var(--bg-page);
-}
+/* 결과 페이지: 공통 영수증 스타일(receipt.css) 위에 이 페이지만의 부분 */
 
-.result-card {
-  width: 100%;
-  max-width: 420px;
-  max-height: 100%;
-  padding: 28px 24px 24px;
-  border-radius: 28px;
-  background: var(--bg-card);
-  /* 헤더 고정 / 가운데 스크롤 */
+.result-hero {
   display: flex;
   flex-direction: column;
+  margin-top: 18px;
 }
 
-.result-header {
-  flex-shrink: 0;
-}
-
-.result-back-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: -6px 0 8px -8px;
-  color: var(--text-secondary);
-  transition: color 0.15s;
-}
-
-.result-back-btn:hover {
-  color: var(--text-primary);
-}
-
-.result-title {
-  margin-bottom: 6px;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--text-primary);
-}
-
-.result-subtitle {
-  margin-bottom: 24px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.result-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-.result-section-label {
-  margin-bottom: 10px;
+.result-to {
+  margin-top: 4px;
   font-size: 13px;
-  color: var(--text-secondary);
+  color: var(--soft);
 }
 
-/* 끝자리: 단위 / 방식 두 줄의 밑줄 텍스트 옵션 */
-.result-rounding {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 24px;
-}
-
-.result-rounding-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.result-rounding-label {
-  flex-shrink: 0;
-  width: 32px;
-  font-size: 13px;
-  color: var(--text-placeholder);
-}
-
-.result-rounding-option {
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
-  color: var(--text-secondary);
-  font-size: 15px;
-  transition:
-    color 0.15s,
-    border-color 0.15s;
-}
-
-.result-rounding-option.selected {
-  border-bottom-color: var(--point-color);
-  color: var(--text-primary);
+.result-to b {
+  color: var(--ink);
   font-weight: 600;
 }
 
-.result-rounding-option:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* 영수증: 위아래 점선, 박스 없음 */
-.result-receipt {
-  padding: 18px 0 4px;
-  border-top: 2px dashed var(--border-input);
-}
-
+/* Split: 멤버별 금액 */
 .result-rows {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
 }
 
 .result-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--text-primary);
+  gap: 10px;
+}
+
+.result-row-who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
 }
 
 .result-row-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-.result-row-emoji {
-  font-size: 17px;
-  line-height: 1;
+.result-row.receiver .result-row-name {
+  color: var(--soft);
 }
 
-.result-receiver-tag {
-  font-size: 12px;
+.result-badge {
+  margin-left: 6px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--point-color);
+  color: var(--point);
+}
+
+.result-row-rounds {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
 }
 
 .result-row-amount {
-  flex-shrink: 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .result-row.receiver .result-row-amount {
-  color: var(--text-placeholder);
+  color: var(--soft);
 }
 
-.result-total-row {
+/* 끝자리: 세그먼트 두 줄 */
+.result-rounding {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 14px 0 18px;
-  border-top: 1px dashed var(--border-input);
-  border-bottom: 2px dashed var(--border-input);
-  margin-bottom: 22px;
-  font-size: 14px;
-  color: var(--text-secondary);
+  flex-direction: column;
+  gap: 6px;
 }
 
-.result-total-amount {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 받을 곳 */
-.result-account {
-  padding-bottom: 4px;
-}
-
+/* Pay to */
 .result-receiver-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 6px;
+  margin: 8px 0 6px;
 }
 
 .result-receiver-chip {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 4px 12px 4px 4px;
   border-radius: 999px;
-  background: var(--bg-input);
-  color: var(--text-secondary);
+  border: 1px solid var(--tint-strong);
+  color: var(--soft);
   font-size: 13px;
   font-weight: 500;
   transition:
     background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    border-color 0.15s;
 }
 
-.result-receiver-chip.selected {
-  background: var(--chip-bg-dark);
-  color: #ffffff;
+.result-receiver-chip .avatar {
+  box-shadow: none;
 }
 
-.result-receiver-chip-emoji {
-  font-size: 13px;
-  line-height: 1;
+.result-receiver-chip[aria-pressed="true"] {
+  background: var(--chip-bg);
+  border-color: transparent;
+  color: var(--avatar-text);
 }
 
-.result-field {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-input);
-}
-
-.result-field:focus-within {
-  border-color: var(--border-input-focus);
-}
-
-.result-field-label {
-  flex-shrink: 0;
-  width: 56px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.result-field-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 15px;
-  outline: none;
-}
-
-.result-field-input::placeholder {
-  color: var(--text-placeholder);
+.result-receiver-chip[aria-pressed="true"] .avatar {
+  box-shadow: 0 0 0 1.5px var(--paper);
 }
 
 /* 은행 선택: 밑줄 입력과 같은 모양의 기본 select */
-.result-field-select {
+.result-bank-select {
   flex: 1;
   min-width: 0;
   appearance: none;
   -webkit-appearance: none;
   border: none;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--ink);
   font-size: 15px;
-  font-family: inherit;
   outline: none;
   cursor: pointer;
 }
 
-.result-field-select.empty {
-  color: var(--text-placeholder);
+.result-bank-select.empty {
+  color: var(--soft);
 }
 
-.result-field-select option {
-  background: var(--bg-card);
-  color: var(--text-primary);
+.result-bank-select option {
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.result-field-select-arrow {
+.result-bank-arrow {
   flex-shrink: 0;
-  color: var(--text-secondary);
+  color: var(--soft);
   pointer-events: none;
 }
 
-/* 메시지 미리보기 */
-.result-message {
-  padding: 24px 0 8px;
-}
-
-.result-message-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Message */
+.result-format {
   margin-bottom: 10px;
 }
 
-.result-message-header .result-section-label {
-  margin-bottom: 0;
-}
-
-.result-message-formats {
-  display: flex;
-  gap: 14px;
-}
-
-.result-message-preview {
-  margin: 0;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--bg-input);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 1.6;
+.result-message {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--font-kr);
+  font-size: 13.5px;
+  line-height: 1.65;
   white-space: pre-wrap;
   word-break: keep-all;
   overflow-wrap: anywhere;
-}
-
-/* 하단 고정: 복사 + 공유하기 */
-.result-footer {
-  flex-shrink: 0;
-  padding-top: 16px;
-}
-
-.result-footer-hint {
-  margin-bottom: 10px;
-  font-size: 13px;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.result-footer-buttons {
-  display: flex;
-  gap: 10px;
-}
-
-.result-copy-btn,
-.result-share-btn {
-  padding: 16px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 600;
-  transition: opacity 0.15s;
-}
-
-.result-copy-btn {
-  flex-shrink: 0;
-  padding-inline: 22px;
-  border: 1px solid var(--border-input);
-  background: transparent;
-  color: var(--text-primary);
-}
-
-.result-share-btn {
-  flex: 1;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-}
-
-.result-copy-btn:disabled,
-.result-share-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
 }

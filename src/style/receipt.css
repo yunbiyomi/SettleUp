@@ -1,0 +1,395 @@
+/* 세 페이지가 함께 쓰는 영수증 레이아웃과 부품 */
+
+/* ───────── 레이아웃: 상단 바 / 출력구 + 종이(스크롤) / 하단 버튼 ───────── */
+.receipt-page {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-kr);
+}
+
+.receipt-frame {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 20px;
+}
+
+.receipt-nav {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 12px;
+}
+
+.receipt-nav-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.receipt-nav-brand {
+  grid-column: 1 / span 2;
+  font-family: var(--font-num);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.receipt-nav-end {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.receipt-back {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-left: -10px;
+  color: var(--soft);
+  transition: color 0.15s;
+}
+
+.receipt-back:hover {
+  color: var(--ink);
+}
+
+/* 출력구: 종이가 이 아래로 밀려 나온다 */
+.receipt-slot {
+  flex-shrink: 0;
+  height: 10px;
+  margin: 0 4px;
+  border-radius: 6px;
+  background: var(--slot);
+  position: relative;
+  z-index: 2;
+}
+
+/* 종이가 스크롤되는 영역. 위쪽이 출력구 밑으로 들어간다 */
+.receipt-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: -5px;
+  padding: 0 12px 18px;
+  scrollbar-width: none;
+}
+
+.receipt-feed::-webkit-scrollbar {
+  display: none;
+}
+
+.receipt-sheet {
+  position: relative;
+  padding: 22px 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* 종이 아래 끝: 작은 물결 */
+.receipt-sheet::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 7px;
+  background: radial-gradient(circle at 5px 0, var(--paper) 5px, transparent 5.5px) 0 0 / 10px 7px
+    repeat-x;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-sheet {
+    animation: receipt-print 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  @keyframes receipt-print {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+.receipt-actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 12px 0;
+}
+
+.receipt-actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ───────── 종이 안 부품 ───────── */
+
+/* 맨 위 작은 줄: SETTLE-UP · 날짜 */
+.receipt-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-num);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* 구역 라벨: SPLIT, PAY TO … */
+.receipt-sec {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-family: var(--font-num);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* 구역 라벨 오른쪽의 한글 설명 (영문 자간을 받지 않게) */
+.receipt-sec-note {
+  font-family: var(--font-kr);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.receipt-sec-note .num {
+  font-size: 11px;
+}
+
+.receipt-sec-action {
+  font-family: var(--font-kr);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--soft);
+  transition: color 0.15s;
+}
+
+.receipt-sec-action:hover {
+  color: var(--danger);
+}
+
+/* 절취선: 양옆이 파이고 가운데 점선 */
+.receipt-perf {
+  position: relative;
+  height: 22px;
+  margin: 18px -20px;
+}
+
+.receipt-perf::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0 50%, var(--field) 9px, transparent 9.5px),
+    radial-gradient(circle at 100% 50%, var(--field) 9px, transparent 9.5px);
+}
+
+.receipt-perf::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, var(--rule) 1px, transparent 1.4px) 0 0 / 7px 2px repeat-x;
+}
+
+.receipt-label {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+/* 큰 금액 */
+.receipt-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-num);
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-amount small {
+  font-family: var(--font-kr);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 얇은 세그먼트 */
+.receipt-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--tint);
+}
+
+.receipt-seg button {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 7px;
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.receipt-seg button[aria-checked="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-pressed);
+}
+
+.receipt-seg button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 밑줄 입력 줄: 라벨 + 입력 */
+.receipt-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.receipt-field:focus-within {
+  border-color: var(--ink);
+}
+
+.receipt-field-label {
+  flex-shrink: 0;
+  width: 56px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.receipt-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  outline: none;
+}
+
+.receipt-input::placeholder {
+  color: var(--soft);
+}
+
+/* ───────── 버튼 ───────── */
+.receipt-btn {
+  height: 52px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: opacity 0.15s;
+}
+
+.receipt-btn-main {
+  /* 가로 줄(복사 + 공유)에서는 남는 폭을 채우고, 세로로 쌓일 때는 높이를 유지 */
+  flex: 1 1 auto;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.receipt-btn-ghost {
+  flex-shrink: 0;
+  min-width: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--tint-strong);
+  color: var(--ink);
+}
+
+.receipt-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.receipt-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+/* ───────── 아바타: 이름 첫 글자 + 파스텔 원 ───────── */
+.avatar {
+  flex-shrink: 0;
+  width: var(--avatar-size, 26px);
+  height: var(--avatar-size, 26px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--avatar-bg);
+  color: var(--avatar-text);
+  font-size: calc(var(--avatar-size, 26px) * 0.46);
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+/* 겹쳐 쌓는 작은 아바타 묶음 */
+.avatar-stack {
+  display: flex;
+}
+
+.avatar-stack .avatar {
+  margin-left: -4px;
+  box-shadow: 0 0 0 1.5px var(--paper);
+}
+
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+
+/* 키보드 포커스 */
+.receipt-page :focus-visible {
+  outline: 2px solid var(--point);
+  outline-offset: 2px;
+}
+
+/* 입력칸은 밑줄 색으로 포커스를 보여주므로 테두리(outline)를 그리지 않는다 */
+.receipt-page input:focus-visible,
+.receipt-page select:focus-visible {
+  outline: none;
+}

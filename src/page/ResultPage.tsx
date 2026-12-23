@@ -1,9 +1,11 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { BANKS, isListedBank } from "../constants/banks";
+import Avatar from "../components/Avatar";
+import ReceiptLayout from "../components/ReceiptLayout";
 import { useSettlement } from "../context/useSettlement";
 import { MessageFormat, RoundingMode, RoundingUnit, type Member } from "../types";
-import { formatWon } from "../utils/format";
+import { formatReceiptDate } from "../utils/format";
 import { buildMessage } from "../utils/message";
 import { calculateBalances } from "../utils/settle";
 import "../style/ResultPage.css";
@@ -20,6 +22,10 @@ const MODE_OPTIONS = [
     { mode: RoundingMode.ceil, label: "올림" },
     { mode: RoundingMode.floor, label: "내림" },
 ];
+
+const MODE_LABEL: Record<RoundingMode, string> = Object.fromEntries(
+    MODE_OPTIONS.map(({ mode, label }) => [mode, label])
+) as Record<RoundingMode, string>;
 
 const FORMAT_OPTIONS = [
     { format: MessageFormat.detail, label: "상세" },
@@ -51,6 +57,8 @@ export default function ResultPage() {
         () => account.bank !== "" && !isListedBank(account.bank)
     );
     const [toast, setToast] = useState("");
+    // 영수증 맨 위에 찍히는 발행 시각 (페이지를 연 시각)
+    const [issuedAt] = useState(() => formatReceiptDate(new Date()));
 
     useEffect(() => {
         if (!toast) {
@@ -138,291 +146,279 @@ export default function ResultPage() {
         });
     }
 
+    const ruleLabel = isExact ? "정확히" : `${rounding.unit}원 ${MODE_LABEL[rounding.mode]}`;
+    const receiver = members.find((member) => member.id === receiverId);
+    const payerCount = balances.filter((b) => b.memberId !== receiverId && b.total > 0).length;
+    const orderOf = (expenseId: string) =>
+        expenses.find((expense) => expense.id === expenseId)?.order ?? 0;
+
     return (
-        <div className="result-page">
-            <div className="result-card">
-                <header className="result-header">
-                    <button
-                        type="button"
-                        className="result-back-btn"
-                        onClick={() => navigate("/expenses")}
-                        aria-label="정산 코스로 돌아가기"
-                    >
-                        <svg
-                            width="22"
-                            height="22"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M15 18l-6-6 6-6" />
-                        </svg>
-                    </button>
-                    <h1 className="result-title">정산 결과</h1>
-                    <p className="result-subtitle">
-                        총 {formatWon(total)} · {expenses.length}군데 · {members.length}명
-                    </p>
-                </header>
-
-                <div className="result-scroll">
-                    <p className="result-section-label">끝자리는 어떻게 할까?</p>
-                    <div className="result-rounding">
-                        <div className="result-rounding-row" role="radiogroup" aria-label="단위">
-                            <span className="result-rounding-label">단위</span>
-                            {UNIT_OPTIONS.map(({ unit, label }) => {
-                                const selected = rounding.unit === unit;
-                                return (
-                                    <button
-                                        key={unit}
-                                        type="button"
-                                        role="radio"
-                                        aria-checked={selected}
-                                        className={`result-rounding-option${
-                                            selected ? " selected" : ""
-                                        }`}
-                                        onClick={() => setRounding((prev) => ({ ...prev, unit }))}
-                                    >
-                                        {label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                        <div className="result-rounding-row" role="radiogroup" aria-label="방식">
-                            <span className="result-rounding-label">방식</span>
-                            {MODE_OPTIONS.map(({ mode, label }) => {
-                                const selected = rounding.mode === mode;
-                                return (
-                                    <button
-                                        key={mode}
-                                        type="button"
-                                        role="radio"
-                                        aria-checked={selected}
-                                        // "정확히"일 때는 처리할 끝자리가 없어서 고를 수 없다
-                                        disabled={isExact}
-                                        className={`result-rounding-option${
-                                            selected ? " selected" : ""
-                                        }`}
-                                        onClick={() => setRounding((prev) => ({ ...prev, mode }))}
-                                    >
-                                        {label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    <section className="result-receipt">
-                        <ul className="result-rows">
-                            {balances.map((balance) => {
-                                const member = members.find((m) => m.id === balance.memberId);
-                                if (!member) {
-                                    return null;
-                                }
-                                const isReceiver = member.id === receiverId;
-                                return (
-                                    <li
-                                        key={member.id}
-                                        className={`result-row${isReceiver ? " receiver" : ""}`}
-                                    >
-                                        <span className="result-row-name">
-                                            <span className="result-row-emoji">{member.emoji}</span>
-                                            {member.name}
-                                            {isReceiver && (
-                                                <span className="result-receiver-tag">
-                                                    받는 사람
-                                                </span>
-                                            )}
-                                        </span>
-                                        <span className="result-row-amount">
-                                            {isReceiver ? "—" : formatWon(balance.total)}
-                                        </span>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-
-                        <div className="result-total-row">
-                            <span>{receiverId ? "받을 금액" : "합계"}</span>
-                            <span className="result-total-amount">{formatWon(receiveTotal)}</span>
-                        </div>
-
-                        <div className="result-account">
-                            <p className="result-section-label">어디로 받을까?</p>
-                            <div className="result-receiver-chips">
-                                {members.map((member) => {
-                                    const selected = member.id === receiverId;
-                                    return (
-                                        <button
-                                            key={member.id}
-                                            type="button"
-                                            className={`result-receiver-chip${
-                                                selected ? " selected" : ""
-                                            }`}
-                                            style={
-                                                { "--chip-bg-dark": member.color } as CSSProperties
-                                            }
-                                            aria-pressed={selected}
-                                            onClick={() => selectReceiver(member)}
-                                        >
-                                            <span className="result-receiver-chip-emoji">
-                                                {member.emoji}
-                                            </span>
-                                            {member.name}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-
-                            <label className="result-field">
-                                <span className="result-field-label">은행</span>
-                                <select
-                                    className={`result-field-select${
-                                        !isCustomBank && account.bank === "" ? " empty" : ""
-                                    }`}
-                                    value={isCustomBank ? CUSTOM_BANK : account.bank}
-                                    onChange={(e) => selectBank(e.target.value)}
-                                >
-                                    <option value="" disabled>
-                                        은행 선택
-                                    </option>
-                                    {BANKS.map((bank) => (
-                                        <option key={bank} value={bank}>
-                                            {bank}
-                                        </option>
-                                    ))}
-                                    <option value={CUSTOM_BANK}>직접 입력</option>
-                                </select>
-                                <svg
-                                    className="result-field-select-arrow"
-                                    width="16"
-                                    height="16"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden
-                                >
-                                    <path d="M6 9l6 6 6-6" />
-                                </svg>
-                            </label>
-                            {isCustomBank && (
-                                <label className="result-field">
-                                    <span className="result-field-label" aria-hidden />
-                                    <input
-                                        className="result-field-input"
-                                        type="text"
-                                        placeholder="은행 이름 입력"
-                                        aria-label="은행 이름 직접 입력"
-                                        autoFocus
-                                        value={account.bank}
-                                        onChange={(e) =>
-                                            setAccount((prev) => ({
-                                                ...prev,
-                                                bank: e.target.value,
-                                            }))
-                                        }
-                                    />
-                                </label>
-                            )}
-                            <label className="result-field">
-                                <span className="result-field-label">계좌번호</span>
-                                <input
-                                    className="result-field-input"
-                                    type="text"
-                                    inputMode="numeric"
-                                    placeholder="숫자와 - 만"
-                                    value={account.accountNumber}
-                                    onChange={(e) =>
-                                        setAccount((prev) => ({
-                                            ...prev,
-                                            accountNumber: e.target.value.replace(/[^0-9-]/g, ""),
-                                        }))
-                                    }
-                                />
-                            </label>
-                            <label className="result-field">
-                                <span className="result-field-label">예금주</span>
-                                <input
-                                    className="result-field-input"
-                                    type="text"
-                                    placeholder="이름"
-                                    value={account.holder}
-                                    onChange={(e) =>
-                                        setAccount((prev) => ({ ...prev, holder: e.target.value }))
-                                    }
-                                />
-                            </label>
-                        </div>
-                    </section>
-
-                    <section className="result-message">
-                        <div className="result-message-header">
-                            <p className="result-section-label">메시지</p>
-                            <div
-                                className="result-message-formats"
-                                role="radiogroup"
-                                aria-label="메시지 형식"
-                            >
-                                {FORMAT_OPTIONS.map(({ format, label }) => {
-                                    const selected = messageFormat === format;
-                                    return (
-                                        <button
-                                            key={format}
-                                            type="button"
-                                            role="radio"
-                                            aria-checked={selected}
-                                            className={`result-rounding-option${
-                                                selected ? " selected" : ""
-                                            }`}
-                                            onClick={() => setMessageFormat(format)}
-                                        >
-                                            {label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        <pre className="result-message-preview">{message}</pre>
-                    </section>
-                </div>
-
-                <footer className="result-footer">
-                    {toast ? (
-                        <p className="result-footer-hint" role="status">
-                            {toast}
+        <ReceiptLayout
+            title="정산 결과"
+            onBack={() => navigate("/expenses")}
+            backLabel="정산 코스로 돌아가기"
+            actions={
+                <>
+                    {(toast || !canShare) && (
+                        <p className="receipt-hint" role="status">
+                            {toast || "은행, 계좌번호, 예금주를 입력하면 보낼 수 있어요"}
                         </p>
-                    ) : (
-                        !canShare && (
-                            <p className="result-footer-hint">
-                                은행, 계좌번호, 예금주를 입력하면 보낼 수 있어요
-                            </p>
-                        )
                     )}
-                    <div className="result-footer-buttons">
+                    <div className="receipt-actions-row">
                         <button
                             type="button"
-                            className="result-copy-btn"
+                            className="receipt-btn receipt-btn-ghost"
                             disabled={!canShare}
                             onClick={copyMessage}
                         >
+                            <svg
+                                width="17"
+                                height="17"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden
+                            >
+                                <rect x="9" y="9" width="12" height="12" rx="2" />
+                                <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                            </svg>
                             복사
                         </button>
                         <button
                             type="button"
-                            className="result-share-btn"
+                            className="receipt-btn receipt-btn-main"
                             disabled={!canShare}
                             onClick={shareMessage}
                         >
                             공유하기
                         </button>
                     </div>
-                </footer>
+                </>
+            }
+        >
+            <div className="receipt-meta">
+                <span>Settle-up</span>
+                <span>{issuedAt}</span>
             </div>
-        </div>
+
+            <div className="result-hero">
+                <span className="receipt-label">{receiver ? "받을 금액" : "합계"}</span>
+                <div className="receipt-amount">
+                    <span>{receiveTotal.toLocaleString()}</span>
+                    <small>원</small>
+                </div>
+                <p className="result-to">
+                    {receiver ? (
+                        <>
+                            <b>{receiver.name}</b>에게 {payerCount}명이 보내요
+                        </>
+                    ) : (
+                        "받는 사람을 고르면 보낼 사람만 모아서 보여줘요"
+                    )}
+                </p>
+            </div>
+
+            <div className="receipt-perf" />
+
+            <div className="receipt-sec">
+                <span>Split</span>
+                <span className="receipt-sec-note">
+                    {expenses.length}군데 · <span className="num">{total.toLocaleString()}</span>원
+                </span>
+            </div>
+            <ul className="result-rows">
+                {balances.map((balance) => {
+                    const member = members.find((m) => m.id === balance.memberId);
+                    if (!member) {
+                        return null;
+                    }
+                    const isReceiver = member.id === receiverId;
+                    const rounds = balance.shares.map((share) => orderOf(share.expenseId));
+                    return (
+                        <li
+                            key={member.id}
+                            className={`result-row${isReceiver ? " receiver" : ""}`}
+                        >
+                            <Avatar member={member} />
+                            <span className="result-row-who">
+                                <span className="result-row-name">
+                                    {member.name}
+                                    {isReceiver && <span className="result-badge">받는 사람</span>}
+                                </span>
+                                <span className="result-row-rounds">
+                                    {rounds.length > 0 ? `${rounds.join("·")}차` : "참여 안 함"}
+                                </span>
+                            </span>
+                            <span className="result-row-amount num">
+                                {isReceiver ? "—" : balance.total.toLocaleString()}
+                            </span>
+                        </li>
+                    );
+                })}
+            </ul>
+
+            <div className="receipt-perf" />
+
+            <div className="receipt-sec">
+                <span>Rounding</span>
+                <span className="receipt-sec-note">끝자리 {ruleLabel}</span>
+            </div>
+            <div className="result-rounding">
+                <div className="receipt-seg" role="radiogroup" aria-label="끝자리 단위">
+                    {UNIT_OPTIONS.map(({ unit, label }) => (
+                        <button
+                            key={unit}
+                            type="button"
+                            role="radio"
+                            aria-checked={rounding.unit === unit}
+                            onClick={() => setRounding((prev) => ({ ...prev, unit }))}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+                <div className="receipt-seg" role="radiogroup" aria-label="끝자리 방식">
+                    {MODE_OPTIONS.map(({ mode, label }) => (
+                        <button
+                            key={mode}
+                            type="button"
+                            role="radio"
+                            aria-checked={rounding.mode === mode}
+                            // "정확히"일 때는 처리할 끝자리가 없어서 고를 수 없다
+                            disabled={isExact}
+                            onClick={() => setRounding((prev) => ({ ...prev, mode }))}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            <div className="receipt-perf" />
+
+            <div className="receipt-sec">
+                <span>Pay to</span>
+            </div>
+            <p className="receipt-label">누가 받아?</p>
+            <div className="result-receiver-chips">
+                {members.map((member) => (
+                    <button
+                        key={member.id}
+                        type="button"
+                        className="result-receiver-chip"
+                        aria-pressed={member.id === receiverId}
+                        style={{ "--chip-bg": member.color } as CSSProperties}
+                        onClick={() => selectReceiver(member)}
+                    >
+                        <Avatar member={member} size={20} />
+                        {member.name}
+                    </button>
+                ))}
+            </div>
+
+            <div className="result-account">
+                <label className="receipt-field">
+                    <span className="receipt-field-label">은행</span>
+                    <select
+                        className={`result-bank-select${
+                            !isCustomBank && account.bank === "" ? " empty" : ""
+                        }`}
+                        value={isCustomBank ? CUSTOM_BANK : account.bank}
+                        onChange={(e) => selectBank(e.target.value)}
+                    >
+                        <option value="" disabled>
+                            은행 선택
+                        </option>
+                        {BANKS.map((bank) => (
+                            <option key={bank} value={bank}>
+                                {bank}
+                            </option>
+                        ))}
+                        <option value={CUSTOM_BANK}>직접 입력</option>
+                    </select>
+                    <svg
+                        className="result-bank-arrow"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                    >
+                        <path d="M6 9l6 6 6-6" />
+                    </svg>
+                </label>
+                {isCustomBank && (
+                    <label className="receipt-field">
+                        <span className="receipt-field-label" aria-hidden />
+                        <input
+                            className="receipt-input"
+                            type="text"
+                            placeholder="은행 이름 입력"
+                            aria-label="은행 이름 직접 입력"
+                            autoFocus
+                            value={account.bank}
+                            onChange={(e) =>
+                                setAccount((prev) => ({ ...prev, bank: e.target.value }))
+                            }
+                        />
+                    </label>
+                )}
+                <label className="receipt-field">
+                    <span className="receipt-field-label">계좌번호</span>
+                    <input
+                        className="receipt-input num"
+                        type="text"
+                        inputMode="numeric"
+                        placeholder="숫자와 - 만"
+                        value={account.accountNumber}
+                        onChange={(e) =>
+                            setAccount((prev) => ({
+                                ...prev,
+                                accountNumber: e.target.value.replace(/[^0-9-]/g, ""),
+                            }))
+                        }
+                    />
+                </label>
+                <label className="receipt-field">
+                    <span className="receipt-field-label">예금주</span>
+                    <input
+                        className="receipt-input"
+                        type="text"
+                        placeholder="이름"
+                        value={account.holder}
+                        onChange={(e) =>
+                            setAccount((prev) => ({ ...prev, holder: e.target.value }))
+                        }
+                    />
+                </label>
+            </div>
+
+            <div className="receipt-perf" />
+
+            <div className="receipt-sec">
+                <span>Message</span>
+            </div>
+            <div className="receipt-seg result-format" role="radiogroup" aria-label="메시지 형식">
+                {FORMAT_OPTIONS.map(({ format, label }) => (
+                    <button
+                        key={format}
+                        type="button"
+                        role="radio"
+                        aria-checked={messageFormat === format}
+                        onClick={() => setMessageFormat(format)}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+            <pre className="result-message">{message}</pre>
+        </ReceiptLayout>
     );
 }

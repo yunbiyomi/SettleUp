@@ -1,428 +1,319 @@
-.expenses-page {
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  background: var(--bg-page);
-}
+/* 정산 코스 페이지: 공통 영수증 스타일(receipt.css) 위에 이 페이지만의 부분 */
 
-.expenses-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 28px 24px 24px;
-  border-radius: 28px;
-  background: var(--bg-card);
-  /* 헤더 고정 / 가운데 스크롤 / 하단 버튼 고정 */
+.course-hero {
   display: flex;
   flex-direction: column;
-  max-height: 100%;
+  margin-top: 18px;
 }
 
-.expenses-header {
-  flex-shrink: 0;
-}
-
-.expenses-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  margin-bottom: 16px;
-}
-
-.expenses-back-btn {
+/* ───────── 품목 줄 ───────── */
+.course-list {
   display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+/* 1줄: 차수 | 장소 | 금액 / 2줄: (빈칸) | 참여자 · 1인 | 수정·삭제 */
+.course-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: -6px 0 8px -8px;
-  color: var(--text-secondary);
-  transition: color 0.15s;
+  gap: 4px 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-.expenses-back-btn:hover {
-  color: var(--text-primary);
+.course-item:last-child {
+  border-bottom: none;
 }
 
-.expenses-title {
-  margin-bottom: 6px;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--text-primary);
+.course-item-order {
+  font-size: 11px;
+  color: var(--soft);
 }
 
-.expenses-subtitle {
-  margin-bottom: 28px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.expenses-list {
-  position: relative;
-  padding-top: 4px;
-}
-
-.expenses-list::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: var(--border-input);
-}
-
-.expenses-item {
-  position: relative;
-  padding-left: 28px;
-  padding-right: 60px;
-  padding-bottom: 24px;
-}
-
-.expenses-item-delete {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  color: var(--text-placeholder);
-  transition: color 0.15s;
-}
-
-.expenses-item-delete:hover {
-  color: var(--text-error);
-}
-
-.expenses-item-edit {
-  position: absolute;
-  top: 0;
-  right: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  color: var(--text-placeholder);
-  transition: color 0.15s;
-}
-
-.expenses-item-edit:hover {
-  color: var(--text-primary);
-}
-
-.expenses-item-dot {
-  position: absolute;
-  left: 0;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--point-color);
-}
-
-.expenses-item-order {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.expenses-item-name {
+.course-item-place {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 6px;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--text-primary);
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-.expenses-item-emoji {
+.course-item-amount {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.course-item-crew {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.course-item-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-right: -6px;
+}
+
+.course-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+  transition: color 0.15s;
+}
+
+.course-icon-btn:hover {
+  color: var(--ink);
+}
+
+.course-icon-btn.danger:hover {
+  color: var(--danger);
+}
+
+.course-add {
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--tint-strong);
+  color: var(--soft);
+  font-size: 14px;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.course-add:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ───────── 추가/수정 폼 ───────── */
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 12px;
+}
+
+.course-form:last-child {
+  border-bottom: none;
+}
+
+.course-form-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.course-form-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.course-form-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.course-form-place:focus-within {
+  border-color: var(--ink);
+}
+
+.course-place-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+}
+
+.course-place-input::placeholder {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+/* 장소 이모지 고르기 */
+.course-emoji {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.course-emoji-current {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
   font-size: 18px;
   line-height: 1;
 }
 
-.expenses-item-meta {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.expenses-add {
-  position: relative;
-  padding-left: 28px;
-}
-
-.expenses-add-dot {
-  position: absolute;
-  left: 0;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px dashed var(--border-input);
-  background: var(--bg-card);
-}
-
-.expenses-add-btn {
-  padding: 4px 0;
-  color: var(--text-secondary);
-  font-size: 15px;
-}
-
-.expenses-add-form {
-  padding-bottom: 24px;
-}
-
-.expenses-add-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.expenses-add-label {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.expenses-add-cancel {
-  font-size: 13px;
-  color: var(--text-secondary);
-  text-decoration: underline;
-  transition: color 0.15s;
-}
-
-.expenses-add-cancel:hover {
-  color: var(--text-error);
-}
-
-.expenses-name-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 0 10px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--border-input);
-}
-
-.expenses-name-row:focus-within {
-  border-color: var(--border-input-focus);
-}
-
-.expenses-emoji-select {
-  position: relative;
-  flex-shrink: 0;
-}
-
-.expenses-emoji-current {
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: var(--bg-input);
-  color: var(--text-primary);
-  font-size: 17px;
-  line-height: 1;
-  text-align: center;
-  padding: 0;
-  outline: none;
-  transition: background 0.15s;
-}
-
-.expenses-emoji-current:focus {
-  background: var(--border-input);
-}
-
-.expenses-emoji-dropdown {
+.course-emoji-picker {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
   z-index: 10;
+  width: min(296px, 78vw);
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.3);
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  width: 176px;
-  padding: 10px;
-  border-radius: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-input);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  flex-direction: column;
+  gap: 10px;
 }
 
-.expenses-emoji-option {
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--bg-input);
-  font-size: 16px;
+.course-emoji-group-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--soft);
+}
+
+.course-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.course-emoji-option {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
   line-height: 1;
-  transition:
-    background 0.15s,
-    transform 0.15s;
+  transition: background 0.15s;
 }
 
-.expenses-emoji-option.selected {
-  background: var(--point-color);
-  transform: scale(1.06);
+.course-emoji-option:hover {
+  background: var(--tint);
 }
 
-.expenses-name-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 17px;
-  font-weight: 600;
-  outline: none;
+.course-emoji-option[aria-pressed="true"] {
+  background: var(--tint-strong);
 }
 
-.expenses-name-input::placeholder {
-  color: var(--text-placeholder);
-  font-weight: 400;
-}
-
-.expenses-amount-row {
+/* 금액: 큰 고정폭 숫자 + 원 */
+.course-form-amount {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  padding: 8px 0 12px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--border-input);
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--rule);
 }
 
-.expenses-amount-input {
+.course-form-amount:focus-within {
+  border-color: var(--ink);
+}
+
+.course-amount-input {
   flex: 1;
   min-width: 0;
   border: none;
   background: transparent;
-  color: var(--text-primary);
-  font-size: 26px;
-  font-weight: 700;
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   outline: none;
 }
 
-.expenses-amount-input::placeholder {
-  color: var(--text-placeholder);
+.course-amount-input::placeholder {
+  color: var(--soft);
 }
 
-.expenses-amount-unit {
+.course-amount-unit {
   font-size: 15px;
-  color: var(--text-secondary);
+  color: var(--soft);
 }
 
-.expenses-section-label {
-  margin-bottom: 10px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.expenses-participants {
+/* 참여자 칩: 선택하면 멤버 파스텔 색, 빼면 외곽선만 */
+.course-crew-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 6px;
+  margin-top: -6px;
 }
 
-.expenses-participant-chip {
+.course-crew-chip {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 4px 12px 4px 4px;
   border-radius: 999px;
-  background: var(--bg-input);
-  color: var(--text-secondary);
-  font-size: 14px;
+  border: 1px solid var(--tint-strong);
+  color: var(--soft);
+  font-size: 13px;
   font-weight: 500;
   transition:
     background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    border-color 0.15s;
 }
 
-.expenses-participant-chip.selected {
-  background: var(--chip-bg-dark);
-  color: #ffffff;
-}
-
-.expenses-participant-emoji {
-  font-size: 14px;
-  line-height: 1;
-}
-
-.expenses-split-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.expenses-split-amount {
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.expenses-add-submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 12px;
-  border-radius: 16px;
-  border: 2px dashed var(--border-input);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 20px;
-  line-height: 1;
-  transition:
-    border-color 0.15s,
-    background 0.15s,
-    color 0.15s;
-}
-
-.expenses-add-submit:not(:disabled) {
-  border-style: solid;
-  border-color: var(--point-color);
-  background: var(--point-color);
-  color: #ffffff;
-}
-
-.expenses-add-submit:disabled {
-  cursor: not-allowed;
-}
-
-.expenses-next-placeholder {
-  position: relative;
-  padding-left: 28px;
-  color: var(--text-placeholder);
-  font-size: 14px;
-}
-
-.expenses-settle-btn {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 16px;
-  border-radius: 999px;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-size: 16px;
-  font-weight: 600;
+.course-crew-chip .avatar {
+  opacity: 0.45;
+  box-shadow: none;
   transition: opacity 0.15s;
 }
 
-.expenses-settle-btn:disabled {
-  opacity: 0.4;
+.course-crew-chip[aria-pressed="true"] {
+  background: var(--chip-bg);
+  border-color: transparent;
+  color: var(--avatar-text);
+}
+
+.course-crew-chip[aria-pressed="true"] .avatar {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px var(--paper);
+}
+
+.course-split {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.course-split b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.course-submit {
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  transition: opacity 0.15s;
+}
+
+.course-submit:disabled {
+  background: var(--tint);
+  color: var(--soft);
   cursor: not-allowed;
 }

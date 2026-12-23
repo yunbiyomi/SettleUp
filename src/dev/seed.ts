@@ -1,6 +1,6 @@
 // 개발용 샘플 데이터. 개발 모드에서 주소에 ?seed=N 을 붙이면 멤버 4명 + 항목 N개로 시작한다.
 // 예: http://localhost:5173/expenses?seed=10
-import { MEMBER_STYLES, type ExpenseInfo, type Member } from "../types";
+import { MEMBER_COLORS, type ExpenseInfo, type Member } from "../types";
 
 const SAMPLE_NAMES = ["철수", "영희", "민수", "지수"];
 
@@ -31,16 +31,11 @@ export function getDevSeed(): DevSeed | null {
 
     const count = Math.min(Math.max(Number(param) || 0, 0), MAX_SEED);
 
-    const members: Member[] = SAMPLE_NAMES.map((name, index) => {
-        const style = MEMBER_STYLES[index % MEMBER_STYLES.length];
-        return {
-            id: crypto.randomUUID(),
-            name,
-            emoji: style.emoji,
-            color: style.color,
-            lightColor: style.lightColor,
-        };
-    });
+    const members: Member[] = SAMPLE_NAMES.map((name, index) => ({
+        id: crypto.randomUUID(),
+        name,
+        color: MEMBER_COLORS[index % MEMBER_COLORS.length],
+    }));
 
     const expenses: ExpenseInfo[] = Array.from({ length: count }, (_, index) => {
         const sample = SAMPLE_PLACES[index % SAMPLE_PLACES.length];

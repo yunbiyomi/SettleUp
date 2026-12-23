@@ -11,10 +11,10 @@ import { buildMessage, type MessageInput } from "./message";
 import { calculateBalances } from "./settle";
 
 const members: Member[] = [
-    { id: "c", name: "철수", emoji: "🐶", color: "", lightColor: "" },
-    { id: "y", name: "영희", emoji: "🐱", color: "", lightColor: "" },
-    { id: "m", name: "민수", emoji: "🐭", color: "", lightColor: "" },
-    { id: "j", name: "지수", emoji: "🐹", color: "", lightColor: "" },
+    { id: "c", name: "철수", color: "" },
+    { id: "y", name: "영희", color: "" },
+    { id: "m", name: "민수", color: "" },
+    { id: "j", name: "지수", color: "" },
 ];
 
 const expenses: ExpenseInfo[] = [
@@ -103,10 +103,7 @@ describe("buildMessage", () => {
     });
 
     it("낼 금액이 0원인 사람은 빠진다", () => {
-        const withIdle = [
-            ...members,
-            { id: "x", name: "구경꾼", emoji: "🐰", color: "", lightColor: "" },
-        ];
+        const withIdle = [...members, { id: "x", name: "구경꾼", color: "" }];
         const message = buildMessage(
             input({
                 members: withIdle,

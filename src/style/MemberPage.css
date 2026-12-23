@@ -1,183 +1,113 @@
-.member-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  background: var(--bg-page);
-}
-
-.member-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 28px 24px 24px;
-  border-radius: 28px;
-  background: var(--bg-card);
-}
-
-.member-step {
-  display: inline-block;
-  margin-bottom: 28px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--bg-step-badge);
-  color: var(--text-step-badge);
-  font-size: 13px;
-  font-weight: 500;
-}
+/* 멤버(메인) 페이지: 공통 영수증 스타일(receipt.css) 위에 이 페이지만의 부분 */
 
 .member-title {
-  margin-bottom: 10px;
+  margin: 18px 0 4px;
   font-size: 26px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.member-subtitle {
-  margin-bottom: 28px;
-  font-size: 15px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.member-input-row {
+/* 굵은 밑줄 한 줄 입력 + 검정 동그라미 + */
+.member-entry {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-top: 10px;
+  padding: 8px 0 10px;
+  border-bottom: 1.5px solid var(--ink);
 }
 
-.member-error {
-  margin: -8px 0 16px 18px;
-  color: var(--text-error);
-  font-size: 13px;
-}
-
-.member-input {
+.member-entry-input {
   flex: 1;
-  padding: 14px 18px;
-  border: 1px solid var(--border-input);
-  border-radius: 999px;
-  background: var(--bg-input);
-  color: var(--text-primary);
-  font-size: 15px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
   outline: none;
 }
 
-.member-input::placeholder {
-  color: var(--text-placeholder);
+.member-entry-input::placeholder {
+  color: var(--soft);
 }
 
-.member-input:focus {
-  border-color: var(--border-input-focus);
-}
-
-.member-add-btn {
-  width: 48px;
-  height: 48px;
+.member-entry-add {
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-size: 22px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
   transition: opacity 0.15s;
 }
 
-.member-add-btn::after {
-  content: "+";
-}
-
-.member-add-btn:disabled,
-.member-submit:disabled {
-  opacity: 0.4;
+.member-entry-add:disabled {
+  opacity: 0.25;
   cursor: not-allowed;
 }
 
-.member-chips-header {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 8px;
+.member-error {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--danger);
 }
 
-.member-reset-btn {
-  color: var(--text-secondary);
+.member-empty {
+  padding: 6px 0;
   font-size: 13px;
-  text-decoration: underline;
-  transition: color 0.15s;
+  color: var(--soft);
 }
 
-.member-reset-btn:hover {
-  color: var(--text-error);
-}
-
-.member-chips {
+/* Crew 줄 목록 */
+.member-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
 }
 
-.member-chip {
+.member-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 8px 8px 14px;
-  border-radius: 999px;
-  background: var(--chip-bg-light);
-  color: #1a1a1a;
-  font-size: 14px;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14.5px;
   font-weight: 500;
 }
 
-[data-theme="dark"] .member-chip {
-  background: var(--chip-bg-dark);
-  color: #ffffff;
+.member-row:last-child {
+  border-bottom: none;
 }
 
-.member-chip-emoji {
-  font-size: 14px;
-  line-height: 1;
+.member-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.member-chip-remove {
+.member-row-remove {
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  display: grid;
+  place-items: center;
+  color: var(--soft);
+  transition: color 0.15s;
+}
+
+.member-row-remove:hover {
+  color: var(--danger);
+}
+
+.member-count {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--bg-chip-remove);
-  color: var(--text-chip-remove);
-  font-size: 12px;
-  line-height: 1;
-  transition: background 0.15s;
-}
-
-.member-chip-remove:hover {
-  background: var(--bg-chip-remove-hover);
-}
-
-.member-submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 16px;
-  border-radius: 999px;
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  font-size: 16px;
-  font-weight: 600;
-  transition: opacity 0.15s;
-}
-
-.member-submit-arrow {
-  font-size: 18px;
-  line-height: 1;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15px;
+  font-weight: 500;
 }

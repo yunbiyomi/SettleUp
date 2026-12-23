@@ -9,7 +9,7 @@ import {
 import { applyRounding, calculateBalances, splitAmount } from "./settle";
 
 function member(id: string): Member {
-    return { id, name: id, emoji: "🐶", color: "", lightColor: "" };
+    return { id, name: id, color: "" };
 }
 
 function expense(id: string, amount: number, participantIds: string[]): ExpenseInfo {

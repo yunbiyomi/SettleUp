@@ -1,33 +1,33 @@
 export interface Member {
     id: string;
     name: string;
-    emoji: string;
+    // 아바타 원과 선택된 칩 배경에 쓰는 파스텔 색 (라이트/다크 공통)
     color: string;
-    lightColor: string;
 }
 
-export const MEMBER_STYLES = [
-    { emoji: "🐶", color: "rgba(122,74,31,0.7)", lightColor: "#f6e0c2" },
-    { emoji: "🐱", color: "rgba(91,58,138,0.7)", lightColor: "#e8dcf7" },
-    { emoji: "🐭", color: "rgba(69,79,94,0.7)", lightColor: "#e1e4e9" },
-    { emoji: "🐹", color: "rgba(181,84,26,0.7)", lightColor: "#fadfc4" },
-    { emoji: "🐰", color: "rgba(181,71,106,0.7)", lightColor: "#fadce6" },
-    { emoji: "🦊", color: "rgba(156,59,35,0.7)", lightColor: "#f9dcd0" },
-    { emoji: "🐻", color: "rgba(92,58,32,0.7)", lightColor: "#ecdccb" },
-    { emoji: "🐼", color: "rgba(43,43,43,0.7)", lightColor: "#e6e6e6" },
-    { emoji: "🐻‍❄️", color: "rgba(46,107,138,0.7)", lightColor: "#d6ecf5" },
-    { emoji: "🐨", color: "rgba(74,107,92,0.7)", lightColor: "#dfeee6" },
-    { emoji: "🐯", color: "rgba(163,114,15,0.7)", lightColor: "#f9ecc4" },
-    { emoji: "🦁", color: "rgba(122,107,21,0.7)", lightColor: "#f2edc4" },
-    { emoji: "🐮", color: "rgba(74,63,56,0.7)", lightColor: "#e8e2da" },
-    { emoji: "🐷", color: "rgba(163,61,138,0.7)", lightColor: "#f7dcec" },
-    { emoji: "🐸", color: "rgba(47,122,61,0.7)", lightColor: "#dcf0de" },
-    { emoji: "🐵", color: "rgba(122,82,40,0.7)", lightColor: "#f0e0c4" },
-    { emoji: "🐔", color: "rgba(156,46,46,0.7)", lightColor: "#f7d9d9" },
-    { emoji: "🐧", color: "rgba(34,58,94,0.7)", lightColor: "#dbe4f0" },
-    { emoji: "🐤", color: "rgba(163,134,15,0.7)", lightColor: "#f9edc0" },
-    { emoji: "🦄", color: "rgba(122,74,156,0.7)", lightColor: "#ecdcf5" },
-    { emoji: "🐲", color: "rgba(31,122,107,0.7)", lightColor: "#d4f0ea" },
-    { emoji: "🐺", color: "rgba(58,58,107,0.7)", lightColor: "#e1e0f0" },
-    { emoji: "🐗", color: "rgba(74,46,58,0.7)", lightColor: "#ecdce2" },
+// 멤버 파스텔 색 23가지. 서로 구분되도록 색상환 전체에 퍼뜨린 값
+export const MEMBER_COLORS = [
+    "#f6e0c2",
+    "#e8dcf7",
+    "#e1e4e9",
+    "#fadfc4",
+    "#fadce6",
+    "#f9dcd0",
+    "#ecdccb",
+    "#e6e6e6",
+    "#d6ecf5",
+    "#dfeee6",
+    "#f9ecc4",
+    "#f2edc4",
+    "#e8e2da",
+    "#f7dcec",
+    "#dcf0de",
+    "#f0e0c4",
+    "#f7d9d9",
+    "#dbe4f0",
+    "#f9edc0",
+    "#ecdcf5",
+    "#d4f0ea",
+    "#e1e0f0",
+    "#ecdce2",
 ] as const;

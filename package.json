@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "debug": "vite --open",
@@ -16,6 +19,8 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/ibm-plex-sans-kr": "^5.3.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router": "^7.18.1"
