@@ -78,7 +78,7 @@
 .expenses-item {
   position: relative;
   padding-left: 28px;
-  padding-right: 28px;
+  padding-right: 60px;
   padding-bottom: 24px;
 }
 
@@ -97,6 +97,23 @@
 
 .expenses-item-delete:hover {
   color: var(--text-error);
+}
+
+.expenses-item-edit {
+  position: absolute;
+  top: 0;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text-placeholder);
+  transition: color 0.15s;
+}
+
+.expenses-item-edit:hover {
+  color: var(--text-primary);
 }
 
 .expenses-item-dot {
