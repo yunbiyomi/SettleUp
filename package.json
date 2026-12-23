@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "debug": "vite --open",
+    "dev:seed": "vite --open '/expenses?seed=10'",
     "build": "tsc -b && vite build",
     "watch": "vite build --watch",
     "lint": "eslint .",
