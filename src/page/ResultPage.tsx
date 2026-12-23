@@ -1,8 +1,10 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { BANKS, isListedBank } from "../constants/banks";
 import { useSettlement } from "../context/useSettlement";
-import { RoundingMode, RoundingUnit, type Member } from "../types";
+import { MessageFormat, RoundingMode, RoundingUnit, type Member } from "../types";
+import { formatWon } from "../utils/format";
+import { buildMessage } from "../utils/message";
 import { calculateBalances } from "../utils/settle";
 import "../style/ResultPage.css";
 
@@ -19,12 +21,16 @@ const MODE_OPTIONS = [
     { mode: RoundingMode.floor, label: "내림" },
 ];
 
+const FORMAT_OPTIONS = [
+    { format: MessageFormat.detail, label: "상세" },
+    { format: MessageFormat.simple, label: "간단" },
+];
+
+// "복사했어요" 안내를 보여줄 시간
+const TOAST_DURATION_MS = 2000;
+
 // "직접 입력" 옵션 값 (실제 은행 이름과 겹치지 않게)
 const CUSTOM_BANK = "__custom__";
-
-function formatWon(value: number) {
-    return `${value.toLocaleString("ko-KR")}원`;
-}
 
 export default function ResultPage() {
     const {
@@ -36,12 +42,23 @@ export default function ResultPage() {
         setAccount,
         receiverId,
         setReceiverId,
+        messageFormat,
+        setMessageFormat,
     } = useSettlement();
     const navigate = useNavigate();
     // 목록에 없는 은행을 직접 입력하는 중인지 (이미 목록 밖 이름이 들어 있으면 직접 입력으로 시작)
     const [isCustomBank, setIsCustomBank] = useState(
         () => account.bank !== "" && !isListedBank(account.bank)
     );
+    const [toast, setToast] = useState("");
+
+    useEffect(() => {
+        if (!toast) {
+            return;
+        }
+        const timer = setTimeout(() => setToast(""), TOAST_DURATION_MS);
+        return () => clearTimeout(timer);
+    }, [toast]);
 
     // 주소를 직접 입력해서 들어온 경우: 필요한 데이터가 없으면 앞 페이지로
     if (members.length === 0) {
@@ -58,6 +75,47 @@ export default function ResultPage() {
     const receiveTotal = balances
         .filter((balance) => balance.memberId !== receiverId)
         .reduce((sum, balance) => sum + balance.total, 0);
+
+    const message = buildMessage({
+        members,
+        expenses,
+        balances,
+        rounding,
+        account,
+        receiverId,
+        format: messageFormat,
+    });
+    // 계좌 정보가 다 있어야 공유/복사할 수 있다
+    const canShare =
+        account.bank.trim() !== "" &&
+        account.accountNumber.trim() !== "" &&
+        account.holder.trim() !== "";
+
+    async function copyMessage() {
+        try {
+            await navigator.clipboard.writeText(message);
+            setToast("메시지를 복사했어요");
+        } catch {
+            setToast("복사하지 못했어요. 미리보기를 길게 눌러 복사해줘");
+        }
+    }
+
+    // 휴대폰 공유 창(카카오톡, 문자 등)을 띄운다. 공유 창이 없는 브라우저는 복사로 대신
+    async function shareMessage() {
+        if (!navigator.share) {
+            await copyMessage();
+            return;
+        }
+        try {
+            await navigator.share({ text: message });
+        } catch (error) {
+            // 사용자가 공유 창을 닫은 경우는 무시
+            if (error instanceof DOMException && error.name === "AbortError") {
+                return;
+            }
+            await copyMessage();
+        }
+    }
 
     function selectBank(value: string) {
         const custom = value === CUSTOM_BANK;
@@ -301,7 +359,69 @@ export default function ResultPage() {
                             </label>
                         </div>
                     </section>
+
+                    <section className="result-message">
+                        <div className="result-message-header">
+                            <p className="result-section-label">메시지</p>
+                            <div
+                                className="result-message-formats"
+                                role="radiogroup"
+                                aria-label="메시지 형식"
+                            >
+                                {FORMAT_OPTIONS.map(({ format, label }) => {
+                                    const selected = messageFormat === format;
+                                    return (
+                                        <button
+                                            key={format}
+                                            type="button"
+                                            role="radio"
+                                            aria-checked={selected}
+                                            className={`result-rounding-option${
+                                                selected ? " selected" : ""
+                                            }`}
+                                            onClick={() => setMessageFormat(format)}
+                                        >
+                                            {label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        <pre className="result-message-preview">{message}</pre>
+                    </section>
                 </div>
+
+                <footer className="result-footer">
+                    {toast ? (
+                        <p className="result-footer-hint" role="status">
+                            {toast}
+                        </p>
+                    ) : (
+                        !canShare && (
+                            <p className="result-footer-hint">
+                                은행, 계좌번호, 예금주를 입력하면 보낼 수 있어요
+                            </p>
+                        )
+                    )}
+                    <div className="result-footer-buttons">
+                        <button
+                            type="button"
+                            className="result-copy-btn"
+                            disabled={!canShare}
+                            onClick={copyMessage}
+                        >
+                            복사
+                        </button>
+                        <button
+                            type="button"
+                            className="result-share-btn"
+                            disabled={!canShare}
+                            onClick={shareMessage}
+                        >
+                            공유하기
+                        </button>
+                    </div>
+                </footer>
             </div>
         </div>
     );
