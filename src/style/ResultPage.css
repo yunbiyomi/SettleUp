@@ -245,3 +245,33 @@
 .result-field-input::placeholder {
   color: var(--text-placeholder);
 }
+
+/* 은행 선택: 밑줄 입력과 같은 모양의 기본 select */
+.result-field-select {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.result-field-select.empty {
+  color: var(--text-placeholder);
+}
+
+.result-field-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.result-field-select-arrow {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  pointer-events: none;
+}

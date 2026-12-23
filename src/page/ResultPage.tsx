@@ -1,5 +1,6 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Navigate, useNavigate } from "react-router";
+import { BANKS, isListedBank } from "../constants/banks";
 import { useSettlement } from "../context/useSettlement";
 import { RoundingMode, RoundingUnit, type Member } from "../types";
 import { calculateBalances } from "../utils/settle";
@@ -18,6 +19,9 @@ const MODE_OPTIONS = [
     { mode: RoundingMode.floor, label: "내림" },
 ];
 
+// "직접 입력" 옵션 값 (실제 은행 이름과 겹치지 않게)
+const CUSTOM_BANK = "__custom__";
+
 function formatWon(value: number) {
     return `${value.toLocaleString("ko-KR")}원`;
 }
@@ -34,6 +38,10 @@ export default function ResultPage() {
         setReceiverId,
     } = useSettlement();
     const navigate = useNavigate();
+    // 목록에 없는 은행을 직접 입력하는 중인지 (이미 목록 밖 이름이 들어 있으면 직접 입력으로 시작)
+    const [isCustomBank, setIsCustomBank] = useState(
+        () => account.bank !== "" && !isListedBank(account.bank)
+    );
 
     // 주소를 직접 입력해서 들어온 경우: 필요한 데이터가 없으면 앞 페이지로
     if (members.length === 0) {
@@ -50,6 +58,12 @@ export default function ResultPage() {
     const receiveTotal = balances
         .filter((balance) => balance.memberId !== receiverId)
         .reduce((sum, balance) => sum + balance.total, 0);
+
+    function selectBank(value: string) {
+        const custom = value === CUSTOM_BANK;
+        setIsCustomBank(custom);
+        setAccount((prev) => ({ ...prev, bank: custom ? "" : value }));
+    }
 
     function selectReceiver(member: Member) {
         const previous = members.find((m) => m.id === receiverId);
@@ -206,16 +220,57 @@ export default function ResultPage() {
 
                             <label className="result-field">
                                 <span className="result-field-label">은행</span>
-                                <input
-                                    className="result-field-input"
-                                    type="text"
-                                    placeholder="예: 카카오뱅크"
-                                    value={account.bank}
-                                    onChange={(e) =>
-                                        setAccount((prev) => ({ ...prev, bank: e.target.value }))
-                                    }
-                                />
+                                <select
+                                    className={`result-field-select${
+                                        !isCustomBank && account.bank === "" ? " empty" : ""
+                                    }`}
+                                    value={isCustomBank ? CUSTOM_BANK : account.bank}
+                                    onChange={(e) => selectBank(e.target.value)}
+                                >
+                                    <option value="" disabled>
+                                        은행 선택
+                                    </option>
+                                    {BANKS.map((bank) => (
+                                        <option key={bank} value={bank}>
+                                            {bank}
+                                        </option>
+                                    ))}
+                                    <option value={CUSTOM_BANK}>직접 입력</option>
+                                </select>
+                                <svg
+                                    className="result-field-select-arrow"
+                                    width="16"
+                                    height="16"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden
+                                >
+                                    <path d="M6 9l6 6 6-6" />
+                                </svg>
                             </label>
+                            {isCustomBank && (
+                                <label className="result-field">
+                                    <span className="result-field-label" aria-hidden />
+                                    <input
+                                        className="result-field-input"
+                                        type="text"
+                                        placeholder="은행 이름 입력"
+                                        aria-label="은행 이름 직접 입력"
+                                        autoFocus
+                                        value={account.bank}
+                                        onChange={(e) =>
+                                            setAccount((prev) => ({
+                                                ...prev,
+                                                bank: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                </label>
+                            )}
                             <label className="result-field">
                                 <span className="result-field-label">계좌번호</span>
                                 <input
