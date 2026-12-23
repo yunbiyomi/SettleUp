@@ -65,11 +65,25 @@
   color: var(--text-secondary);
 }
 
-/* 1원 단위: 밑줄 텍스트 옵션 */
+/* 끝자리: 단위 / 방식 두 줄의 밑줄 텍스트 옵션 */
 .result-rounding {
   display: flex;
-  gap: 18px;
+  flex-direction: column;
+  gap: 6px;
   margin-bottom: 24px;
+}
+
+.result-rounding-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.result-rounding-label {
+  flex-shrink: 0;
+  width: 32px;
+  font-size: 13px;
+  color: var(--text-placeholder);
 }
 
 .result-rounding-option {
@@ -86,6 +100,11 @@
   border-bottom-color: var(--point-color);
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.result-rounding-option:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 /* 영수증: 위아래 점선, 박스 없음 */

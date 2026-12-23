@@ -1,13 +1,13 @@
 import { createContext, type Dispatch, type SetStateAction } from "react";
-import type { Account, ExpenseInfo, Member, MessageFormat, RoundingMode } from "../types";
+import type { Account, ExpenseInfo, Member, MessageFormat, RoundingRule } from "../types";
 
 export interface SettleContextType {
     members: Member[];
     setMembers: Dispatch<SetStateAction<Member[]>>;
     expenses: ExpenseInfo[];
     setExpenses: Dispatch<SetStateAction<ExpenseInfo[]>>;
-    roundingMode: RoundingMode;
-    setRoundingMode: Dispatch<SetStateAction<RoundingMode>>;
+    rounding: RoundingRule;
+    setRounding: Dispatch<SetStateAction<RoundingRule>>;
     messageFormat: MessageFormat;
     setMessageFormat: Dispatch<SetStateAction<MessageFormat>>;
     account: Account;

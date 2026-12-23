@@ -6,7 +6,7 @@ import { splitAmount } from "../utils/settle";
 import "../style/ExpensesPage.css";
 
 export default function ExpensesPage() {
-    const { members, expenses, setExpenses, roundingMode } = useSettlement();
+    const { members, expenses, setExpenses, rounding } = useSettlement();
     const navigate = useNavigate();
 
     const [isAdding, setIsAdding] = useState(false);
@@ -32,7 +32,7 @@ export default function ExpensesPage() {
     const canSettle = expenses.length > 0 && !isAdding;
     const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
     const amount = Number(amountInput) || 0;
-    const perPerson = splitAmount(amount, participantIds.length, roundingMode);
+    const perPerson = splitAmount(amount, participantIds.length, rounding);
 
     function toggleParticipant(id: string) {
         setParticipantIds((prev) =>

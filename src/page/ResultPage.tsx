@@ -1,12 +1,18 @@
 import type { CSSProperties } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { useSettlement } from "../context/useSettlement";
-import { RoundingMode, type Member } from "../types";
+import { RoundingMode, RoundingUnit, type Member } from "../types";
 import { calculateBalances } from "../utils/settle";
 import "../style/ResultPage.css";
 
-const ROUNDING_OPTIONS = [
-    { mode: RoundingMode.exact, label: "정확히" },
+const UNIT_OPTIONS = [
+    { unit: RoundingUnit.exact, label: "정확히" },
+    { unit: RoundingUnit.one, label: "1원" },
+    { unit: RoundingUnit.ten, label: "10원" },
+    { unit: RoundingUnit.hundred, label: "100원" },
+];
+
+const MODE_OPTIONS = [
     { mode: RoundingMode.round, label: "반올림" },
     { mode: RoundingMode.ceil, label: "올림" },
     { mode: RoundingMode.floor, label: "내림" },
@@ -20,8 +26,8 @@ export default function ResultPage() {
     const {
         members,
         expenses,
-        roundingMode,
-        setRoundingMode,
+        rounding,
+        setRounding,
         account,
         setAccount,
         receiverId,
@@ -37,7 +43,8 @@ export default function ResultPage() {
         return <Navigate to="/expenses" replace />;
     }
 
-    const balances = calculateBalances(members, expenses, roundingMode);
+    const isExact = rounding.unit === RoundingUnit.exact;
+    const balances = calculateBalances(members, expenses, rounding);
     const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
     // 받는 사람을 고르면 나머지 사람이 보내는 금액의 합, 안 고르면 전체 합
     const receiveTotal = balances
@@ -89,22 +96,50 @@ export default function ResultPage() {
                 </header>
 
                 <div className="result-scroll">
-                    <p className="result-section-label">1원 단위는 어떻게 할까?</p>
-                    <div className="result-rounding" role="radiogroup" aria-label="1원 단위">
-                        {ROUNDING_OPTIONS.map(({ mode, label }) => (
-                            <button
-                                key={mode}
-                                type="button"
-                                role="radio"
-                                aria-checked={roundingMode === mode}
-                                className={`result-rounding-option${
-                                    roundingMode === mode ? " selected" : ""
-                                }`}
-                                onClick={() => setRoundingMode(mode)}
-                            >
-                                {label}
-                            </button>
-                        ))}
+                    <p className="result-section-label">끝자리는 어떻게 할까?</p>
+                    <div className="result-rounding">
+                        <div className="result-rounding-row" role="radiogroup" aria-label="단위">
+                            <span className="result-rounding-label">단위</span>
+                            {UNIT_OPTIONS.map(({ unit, label }) => {
+                                const selected = rounding.unit === unit;
+                                return (
+                                    <button
+                                        key={unit}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={selected}
+                                        className={`result-rounding-option${
+                                            selected ? " selected" : ""
+                                        }`}
+                                        onClick={() => setRounding((prev) => ({ ...prev, unit }))}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="result-rounding-row" role="radiogroup" aria-label="방식">
+                            <span className="result-rounding-label">방식</span>
+                            {MODE_OPTIONS.map(({ mode, label }) => {
+                                const selected = rounding.mode === mode;
+                                return (
+                                    <button
+                                        key={mode}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={selected}
+                                        // "정확히"일 때는 처리할 끝자리가 없어서 고를 수 없다
+                                        disabled={isExact}
+                                        className={`result-rounding-option${
+                                            selected ? " selected" : ""
+                                        }`}
+                                        onClick={() => setRounding((prev) => ({ ...prev, mode }))}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
 
                     <section className="result-receipt">
