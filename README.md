@@ -6,7 +6,7 @@
 
 로그인이나 설치 없이 브라우저에서 바로 쓰고, 입력한 내용은 서버에 저장하지 않아요.
 
-**바로 쓰기 → https://settle-up-umber.vercel.app/**
+**바로 쓰기 → https://settle-up-virid.vercel.app/**
 
 ## 사용 흐름
 
