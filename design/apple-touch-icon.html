@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-kr/600.css">
+<style>
+  * { box-sizing:border-box; margin:0; }
+  html,body { width:180px; height:180px; overflow:hidden; }
+  body { background:#e3e5e0; position:relative; font-family:"IBM Plex Sans KR",sans-serif; }
+  .slot { position:absolute; left:22px; right:22px; top:30px; height:12px; border-radius:7px; background:#1b1c1a; z-index:2; }
+  .sheet { position:absolute; left:36px; right:36px; top:36px; height:118px; background:#fcfcfa;
+           display:grid; place-items:center; color:#161715; font-size:62px; font-weight:600; letter-spacing:-.02em; padding-top:6px; }
+  .sheet::after { content:""; position:absolute; left:0; right:0; bottom:-8px; height:8px;
+    background: radial-gradient(circle at 6px 0, #fcfcfa 6px, transparent 6.5px) 0 0/12px 8px repeat-x; }
+</style></head><body><div class="slot"></div><div class="sheet">정</div></body></html>

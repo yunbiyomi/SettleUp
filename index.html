@@ -2,16 +2,45 @@
 <html lang="ko">
     <head>
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <!-- 홈 화면에 추가했을 때 아이콘 -->
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <!-- viewport-fit=cover: 아이폰 노치/홈 막대 영역까지 쓰고, 안전 여백은 CSS env()로 준다 -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <!-- 휴대폰 상단 상태바 색. 실제 값은 테마에 맞춰 src/utils/theme.ts가 바꾼다 -->
         <meta name="theme-color" content="#e3e5e0" />
+        <title>정산하자</title>
         <meta
             name="description"
-            content="모인 사람, 간 곳, 쓴 돈만 적으면 누가 얼마 보낼지 영수증으로 정리해 주는 더치페이 정산"
+            content="모인 사람, 간 곳, 쓴 돈만 적으면 누가 얼마 보낼지 영수증 한 장으로 정리해줘요."
         />
-        <title>정산하자</title>
+
+        <!-- 링크 미리보기 (카카오톡, 페이스북, 슬랙 등). %SITE_URL%은 빌드할 때 배포 주소로 바뀐다 (vite.config.ts) -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="정산하자" />
+        <meta property="og:locale" content="ko_KR" />
+        <meta property="og:title" content="정산하자" />
+        <meta
+            property="og:description"
+            content="모인 사람, 간 곳, 쓴 돈만 적으면 누가 얼마 보낼지 영수증 한 장으로 정리해줘요."
+        />
+        <meta property="og:url" content="%SITE_URL%/" />
+        <meta property="og:image" content="%SITE_URL%/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="정산하자: 누가 얼마 보낼지 영수증 한 장으로 끝내요"
+        />
+
+        <!-- X(트위터) 큰 이미지 카드 -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="정산하자" />
+        <meta
+            name="twitter:description"
+            content="모인 사람, 간 곳, 쓴 돈만 적으면 누가 얼마 보낼지 영수증 한 장으로 정리해줘요."
+        />
+        <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
     </head>
     <body>
         <div id="root"></div>

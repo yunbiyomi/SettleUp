@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-kr/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-kr/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans-kr/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/geist-mono/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/geist-mono/500.css">
+<style>
+  :root { --field:#e3e5e0; --paper:#fcfcfa; --ink:#161715; --soft:#8a8d86; --rule:#d6d8d2; --slot:#1b1c1a; --point:#2f6b4f;
+          --kr:"IBM Plex Sans KR",sans-serif; --num:"Geist Mono",monospace; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { width:1200px; height:630px; overflow:hidden; }
+  body { background:var(--field); color:var(--ink); font-family:var(--kr); position:relative; }
+  .copy { position:absolute; left:96px; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; gap:22px; }
+  .brand { font-family:var(--num); font-size:20px; letter-spacing:.18em; color:var(--soft); }
+  h1 { font-size:132px; font-weight:600; letter-spacing:-.03em; line-height:1; }
+  .tag { font-size:36px; font-weight:500; line-height:1.4; color:#4b4e48; }
+  .tag b { color:var(--ink); font-weight:600; }
+  .printer { position:absolute; right:96px; top:84px; width:430px; }
+  .slot { height:16px; border-radius:9px; background:var(--slot); position:relative; z-index:2; }
+  .sheet { margin:-8px 18px 0; background:var(--paper); padding:34px 32px 0; height:560px;
+           box-shadow:0 40px 40px -40px rgba(20,22,18,.5); }
+  .meta { display:flex; justify-content:space-between; font-family:var(--num); font-size:14px; letter-spacing:.14em; color:var(--soft); }
+  .label { margin-top:28px; font-size:18px; color:var(--soft); }
+  .amt { font-family:var(--num); font-weight:500; font-size:66px; letter-spacing:-.03em; line-height:1.1; display:flex; align-items:baseline; gap:6px; }
+  .amt small { font-family:var(--kr); font-size:22px; color:var(--soft); letter-spacing:0; }
+  .perf { position:relative; height:30px; margin:26px -32px; }
+  .perf::before { content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 0 50%, var(--field) 13px, transparent 13.5px), radial-gradient(circle at 100% 50%, var(--field) 13px, transparent 13.5px); }
+  .perf::after { content:""; position:absolute; left:26px; right:26px; top:50%; height:3px; transform:translateY(-50%);
+    background: radial-gradient(circle, var(--rule) 1.5px, transparent 2px) 0 0/10px 3px repeat-x; }
+  .row { display:flex; align-items:center; gap:14px; margin-bottom:18px; font-size:22px; font-weight:500; }
+  .av { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-size:17px; font-weight:600; flex-shrink:0; }
+  .row .n { flex:1; }
+  .row .v { font-family:var(--num); font-size:24px; font-weight:500; }
+  .row.recv .n, .row.recv .v { color:var(--soft); }
+  .row.recv .badge { color:var(--point); font-size:15px; font-weight:600; margin-left:8px; }
+</style></head><body>
+  <div class="copy">
+    <div class="brand">SETTLE-UP</div>
+    <h1>정산하자</h1>
+    <p class="tag">누가 얼마 보낼지<br><b>영수증 한 장</b>으로 끝내요</p>
+  </div>
+  <div class="printer">
+    <div class="slot"></div>
+    <div class="sheet">
+      <div class="meta"><span>SETTLE-UP</span><span style="font-family:var(--kr);letter-spacing:0;font-size:15px">3군데 · 4명</span></div>
+      <div class="label">받을 금액</div>
+      <div class="amt">152,430<small>원</small></div>
+      <div class="perf"></div>
+      <div class="row"><span class="av" style="background:#e8dcf7">영</span><span class="n">영희</span><span class="v">40,250</span></div>
+      <div class="row"><span class="av" style="background:#e1e4e9">민</span><span class="n">민수</span><span class="v">56,090</span></div>
+      <div class="row"><span class="av" style="background:#fadfc4">지</span><span class="n">지수</span><span class="v">56,090</span></div>
+      <div class="row recv"><span class="av" style="background:#f6e0c2">철</span><span class="n">철수<span class="badge">받는 사람</span></span><span class="v">—</span></div>
+    </div>
+  </div>
+</body></html>
